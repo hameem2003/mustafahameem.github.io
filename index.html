@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Mustafa Alam Hameem — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#070D1A;
+  --navy2:#0D1526;
+  --navy3:#111E35;
+  --cyan:#00D4FF;
+  --cyan2:#00A8CC;
+  --cyan-dim:rgba(0,212,255,0.12);
+  --white:#F0F6FF;
+  --muted:#8BA5C8;
+  --card:#0D1830;
+  --border:rgba(0,212,255,0.18);
+  --font-main:'Space Grotesk',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--font-main);line-height:1.6;overflow-x:hidden}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(7,13,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 48px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:var(--font-mono);font-size:14px;color:var(--cyan);letter-spacing:2px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--cyan)}
+
+.hero{min-height:88vh;display:flex;align-items:center;padding:0 48px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 40%,rgba(0,212,255,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:13px;color:var(--cyan);letter-spacing:3px;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--cyan)}
+.hero-name{font-size:clamp(38px,5vw,64px);font-weight:700;line-height:1.1;margin-bottom:16px;letter-spacing:-1px}
+.hero-name span{color:var(--cyan)}
+.hero-terminal{font-family:var(--font-mono);font-size:18px;color:var(--muted);margin-bottom:32px;min-height:28px}
+.cursor{display:inline-block;width:2px;height:20px;background:var(--cyan);animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{font-size:16px;color:var(--muted);line-height:1.8;max-width:540px;margin-bottom:40px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--cyan);color:var(--navy);padding:12px 28px;border-radius:4px;font-weight:700;font-size:14px;text-decoration:none;letter-spacing:0.5px;transition:opacity 0.2s}
+.btn-primary:hover{opacity:0.88}
+.btn-secondary{background:transparent;color:var(--cyan);padding:12px 28px;border-radius:4px;font-weight:600;font-size:14px;text-decoration:none;letter-spacing:0.5px;border:1px solid var(--border);transition:border-color 0.2s,background 0.2s}
+.btn-secondary:hover{border-color:var(--cyan);background:var(--cyan-dim)}
+.hero-stats{position:absolute;right:48px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:24px;z-index:2}
+.stat-box{border:1px solid var(--border);border-radius:8px;padding:18px 24px;background:var(--card);text-align:center;min-width:120px}
+.stat-num{font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--cyan);display:block}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+
+section{padding:80px 48px}
+.section-label{font-family:var(--font-mono);font-size:12px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-size:36px;font-weight:700;margin-bottom:48px;letter-spacing:-0.5px}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-text{font-size:16px;color:var(--muted);line-height:1.9}
+.about-text p{margin-bottom:16px}
+.about-info{display:flex;flex-direction:column;gap:12px}
+.info-row{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.info-icon{color:var(--cyan);font-size:18px;width:24px;text-align:center}
+.info-label{color:var(--muted);min-width:60px;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.info-val{color:var(--white);font-weight:500}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px;transition:border-color 0.2s,transform 0.2s}
+.skill-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.skill-card-icon{font-size:28px;margin-bottom:12px}
+.skill-card-title{font-size:14px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:var(--font-mono);font-size:11px;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(0,212,255,0.2);border-radius:4px;padding:4px 10px}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:28px;transition:border-color 0.2s}
+.proj-card:hover{border-color:var(--cyan)}
+.proj-num{font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:2px;margin-bottom:12px;opacity:0.7}
+.proj-title{font-size:17px;font-weight:700;color:var(--white);margin-bottom:12px;line-height:1.3}
+.proj-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.proj-tech{display:flex;flex-wrap:wrap;gap:8px}
+
+.exp-item{display:grid;grid-template-columns:140px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--border)}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-date{font-family:var(--font-mono);font-size:12px;color:var(--cyan);line-height:1.8;padding-top:4px}
+.exp-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px}
+.exp-company{font-size:14px;color:var(--cyan);margin-bottom:14px;font-weight:500}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:8px}
+.exp-bullets li{font-size:14px;color:var(--muted);padding-left:16px;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--cyan);font-size:11px;top:3px}
+
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px}
+.edu-degree{font-size:15px;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.4}
+.edu-school{font-size:13px;color:var(--cyan);margin-bottom:8px}
+.edu-meta{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.edu-badge{display:inline-block;margin-top:10px;font-size:11px;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(0,212,255,0.2);border-radius:4px;padding:3px 10px;font-family:var(--font-mono)}
+
+.contact-wrap{max-width:640px}
+.contact-grid{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.contact-item{display:flex;align-items:center;gap:16px;padding:18px 24px;background:var(--card);border:1px solid var(--border);border-radius:8px;text-decoration:none;transition:border-color 0.2s}
+.contact-item:hover{border-color:var(--cyan)}
+.contact-icon{font-size:22px;width:32px;text-align:center}
+.contact-info-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+.contact-info-val{font-size:15px;color:var(--white);font-weight:500;margin-top:2px}
+
+footer{padding:32px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-mono{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{gap:16px}
+  .hero{padding:40px 20px;min-height:auto;padding-top:80px;padding-bottom:60px}
+  .hero-stats{display:none}
+  section{padding:60px 20px}
+  .about-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr}
+  footer{padding:24px 20px;flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MH.dev</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for opportunities</div>
+    <h1 class="hero-name">Md Mustafa<br>Alam <span>Hameem</span></h1>
+    <div class="hero-terminal" id="terminal"><span class="cursor"></span></div>
+    <p class="hero-desc">Computer Science &amp; Engineering graduate specializing in networking, cybersecurity, AI, and IoT systems. Building secure, intelligent solutions at the intersection of hardware and software.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#projects">View Projects</a>
+      <a class="btn-secondary" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><span class="stat-num">3.5</span><div class="stat-label">CGPA</div></div>
+    <div class="stat-box"><span class="stat-num">4+</span><div class="stat-label">Projects</div></div>
+    <div class="stat-box"><span class="stat-num">1</span><div class="stat-label">Internship</div></div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--navy2)">
+  <div class="section-label">01 &nbsp; About</div>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a motivated CSE graduate from American International University-Bangladesh (AIUB) with a passion for building systems that are both intelligent and secure. My work spans network engineering, machine learning, and IoT — connecting the physical world to smart software.</p>
+      <p>During my internship at Goinnovior Limited, I worked hands-on with enterprise network support, Microsoft 365 administration, and endpoint security using Kaspersky EDR — gaining real-world experience in IT operations.</p>
+      <p>I believe in clean documentation, proactive problem-solving, and continuous learning across domains.</p>
+    </div>
+    <div class="about-info">
+      <div class="info-row"><span class="info-icon">📍</span><span class="info-label">Location</span><span class="info-val">Narayanganj, Bangladesh</span></div>
+      <div class="info-row"><span class="info-icon">🎓</span><span class="info-label">Degree</span><span class="info-val">B.Sc. CSE — AIUB</span></div>
+      <div class="info-row"><span class="info-icon">📧</span><span class="info-label">Email</span><span class="info-val">im.mustafahameem@gmail.com</span></div>
+      <div class="info-row"><span class="info-icon">💻</span><span class="info-label">GitHub</span><span class="info-val">github.com/hameem2003</span></div>
+      <div class="info-row"><span class="info-icon">📱</span><span class="info-label">Phone</span><span class="info-val">+88 01309821788</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">02 &nbsp; Skills</div>
+  <h2 class="section-title">Technical expertise</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <div class="skill-card-title">Networking &amp; Systems</div>
+      <div class="skill-tags"><span class="tag">IP Addressing</span><span class="tag">Subnetting</span><span class="tag">TCP/UDP</span><span class="tag">VLAN</span><span class="tag">DHCP</span><span class="tag">DNS</span><span class="tag">Routing</span><span class="tag">Switching</span><span class="tag">Firewall</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">AI &amp; Data Science</div>
+      <div class="skill-tags"><span class="tag">Machine Learning</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span><span class="tag">SHAP (XAI)</span><span class="tag">Data Analysis</span><span class="tag">Python</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">⚡</div>
+      <div class="skill-card-title">IoT &amp; Embedded</div>
+      <div class="skill-tags"><span class="tag">Arduino</span><span class="tag">Sensor Integration</span><span class="tag">Low-power IoT</span><span class="tag">IoT Security</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔒</div>
+      <div class="skill-card-title">Cybersecurity</div>
+      <div class="skill-tags"><span class="tag">Endpoint Security</span><span class="tag">Kaspersky EDR</span><span class="tag">Intrusion Detection</span><span class="tag">Network Security</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠</div>
+      <div class="skill-card-title">Tools &amp; Platforms</div>
+      <div class="skill-tags"><span class="tag">Microsoft 365</span><span class="tag">Project Libre</span><span class="tag">Git</span><span class="tag">GitHub</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤝</div>
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="skill-tags"><span class="tag">Agile / Scrum</span><span class="tag">Team Leadership</span><span class="tag">Documentation</span><span class="tag">Risk Analysis</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--navy2)">
+  <div class="section-label">03 &nbsp; Projects</div>
+  <h2 class="section-title">What I've built</h2>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_01</div>
+      <div class="proj-title">Intrusion Detection System using Machine Learning</div>
+      <div class="proj-desc">Multiclass IDS built with Random Forest and XGBoost on IoT/network datasets. Applied SHAP for explainable AI and performed full data preprocessing, feature analysis, and model evaluation.</div>
+      <div class="proj-tech"><span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">Network Security</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_02</div>
+      <div class="proj-title">Playful Minds Academy — Ed-Tech Platform</div>
+      <div class="proj-desc">Led an Agile team as Scrum Master to deliver a full ed-tech platform. Managed sprints, WBS, resource allocation, and a 15-risk COPPA-compliant risk matrix.</div>
+      <div class="proj-tech"><span class="tag">Agile/Scrum</span><span class="tag">Project Libre</span><span class="tag">Risk Analysis</span><span class="tag">COPPA</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_03</div>
+      <div class="proj-title">Secure Low-Power IoT Smart Waste Management</div>
+      <div class="proj-desc">Designed an IoT-based waste management system with a focus on minimal power consumption, sensor integration, and data security at the edge.</div>
+      <div class="proj-tech"><span class="tag">Arduino</span><span class="tag">IoT</span><span class="tag">Low-power</span><span class="tag">Data Security</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">PROJECT_04</div>
+      <div class="proj-title">Wireless Power Transmission System</div>
+      <div class="proj-desc">Designed and implemented a short-range wireless power transfer system using electromagnetic induction principles.</div>
+      <div class="proj-tech"><span class="tag">Electromagnetic</span><span class="tag">Hardware</span><span class="tag">Prototyping</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">04 &nbsp; Experience</div>
+  <h2 class="section-title">Where I've worked</h2>
+  <div class="exp-item">
+    <div class="exp-date">May 2025<br>—<br>Sep 2025</div>
+    <div>
+      <div class="exp-title">Network Support Engineer (Internship)</div>
+      <div class="exp-company">Goinnovior Limited · Mirpur DOHS, Dhaka</div>
+      <ul class="exp-bullets">
+        <li>Technical troubleshooting for network, software, and end-user issues across the organization</li>
+        <li>Microsoft 365 administration — user management, support tickets, and access control</li>
+        <li>Endpoint security operations using Kaspersky EDR for threat monitoring</li>
+        <li>Prepared technical documentation and collaborated cross-functionally with IT teams</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--navy2)">
+  <div class="section-label">05 &nbsp; Education</div>
+  <h2 class="section-title">Academic background</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">B.Sc. in Computer Science &amp; Engineering</div>
+      <div class="edu-school">American International University-Bangladesh (AIUB)</div>
+      <div class="edu-meta">Major: Computer Engineering · Minor: Information Systems</div>
+      <span class="edu-badge">CGPA 3.5 — First Class</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Higher Secondary Certificate (H.S.C.) — Science</div>
+      <div class="edu-school">Haji Misir Ali University College</div>
+      <div class="edu-meta">November 2021 · Board: Dhaka</div>
+      <span class="edu-badge">Grade: A</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Secondary School Certificate (S.S.C.) — Science</div>
+      <div class="edu-school">Jalkuri Purbopara Adarsha Uchcho Biddaloy</div>
+      <div class="edu-meta">February 2019 · Board: Dhaka</div>
+      <span class="edu-badge">Grade: A</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">06 &nbsp; Contact</div>
+  <h2 class="section-title">Let's connect</h2>
+  <div class="contact-wrap">
+    <p style="color:var(--muted);margin-bottom:8px;font-size:16px">Open to opportunities in IT, Network Engineering, Software QA, and AI-related roles.</p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:im.mustafahameem@gmail.com">
+        <span class="contact-icon">✉️</span>
+        <div><div class="contact-info-label">Email</div><div class="contact-info-val">im.mustafahameem@gmail.com</div></div>
+      </a>
+      <a class="contact-item" href="https://github.com/hameem2003" target="_blank">
+        <span class="contact-icon">🐙</span>
+        <div><div class="contact-info-label">GitHub</div><div class="contact-info-val">github.com/hameem2003</div></div>
+      </a>
+      <a class="contact-item" href="tel:+8801309821788">
+        <span class="contact-icon">📱</span>
+        <div><div class="contact-info-label">Phone</div><div class="contact-info-val">+88 01309821788</div></div>
+      </a>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div><div class="contact-info-label">Location</div><div class="contact-info-val">Narayanganj, Bangladesh</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mono">© 2026 Md Mustafa Alam Hameem</div>
+  <div class="footer-mono" style="color:var(--cyan)">Built with GitHub Pages</div>
+</footer>
+
+<script>
+const lines=['Network Support Engineer','ML & AI Enthusiast','IoT Systems Builder','CSE Graduate @ AIUB'];
+let li=0,ci=0,del=false;
+const el=document.getElementById('terminal');
+function tick(){
+  const word=lines[li];
+  if(!del){ci++;el.innerHTML=word.slice(0,ci)+'<span class="cursor"></span>';if(ci===word.length){del=true;setTimeout(tick,1800);return;}}
+  else{ci--;el.innerHTML=word.slice(0,ci)+'<span class="cursor"></span>';if(ci===0){del=false;li=(li+1)%lines.length;setTimeout(tick,400);return;}}
+  setTimeout(tick,del?45:80);
+}
+tick();
+</script>
+</body>
+</html>
